@@ -1,40 +1,9 @@
-{
- "updatedAt": "2026-12-26T15:34:09Z",
- "events": [
-  {
-   "cal": "main",
-   "title": "Andy",
-   "start": "2026-12-26",
-   "end": "2026-12-28",
-   "allDay": true
-  },
-  {
-   "cal": "soccer",
-   "title": "U14B Puslinch at Paris FC M2013 Red SSL",
-   "start": "2026-12-27T13:00:00-05:00",
-   "end": "2026-12-27T14:00:00-05:00",
-   "allDay": false
-  },
-  {
-   "cal": "main",
-   "title": "Neebs",
-   "start": "2026-12-30T18:00:00-05:00",
-   "end": "2026-12-30T22:00:00-05:00",
-   "allDay": false
-  },
-  {
-   "cal": "main",
-   "title": "Mitch ortho",
-   "start": "2026-12-31T08:00:00-05:00",
-   "end": "2026-12-31T08:30:00-05:00",
-   "allDay": false
-  },
-  {
-   "cal": "main",
-   "title": "Check for new rental rate - Jane",
-   "start": "2027-01-01T12:00:00-05:00",
-   "end": "2027-01-01T13:00:00-05:00",
-   "allDay": false
-  }
- ]
-}
+{"updatedAt":"2026-12-26T15:30:00Z","events":[
+{"cal":"main","title":"Andy","start":"2026-12-26","end":"2026-12-28","allDay":true},
+{"cal":"soccer","title":"U14B Puslinch at Paris FC M2013 Red SSL","start":"2026-12-27T13:00:00-05:00","end":"2026-12-27T14:00:00-05:00","allDay":false},
+{"cal":"main","title":"Neebs","start":"2026-12-30T18:00:00-05:00","end":"2026-12-30T22:00:00-05:00","allDay":false},
+{"cal":"main","title":"Mitch ortho","start":"2026-12-31T08:00:00-05:00","end":"2026-12-31T08:30:00-05:00","allDay":false},
+{"cal":"main","title":"Check for new rental rate - Jane","start":"2027-01-01T12:00:00-05:00","end":"2027-01-01T13:00:00-05:00","allDay":false},
+{"cal":"soccer","title":"U14 Boys Woodstock FC at Paris FC M2013 Red SSL","start":"2027-01-02T09:00:00-05:00","end":"2027-01-02T11:00:00-05:00","allDay":false},
+{"cal":"hockey","title":"REP - U13 B #2104 - Practice","start":"2027-01-02T14:30:00-05:00","end":"2027-01-02T15:30:00-05:00","allDay":false}
+]}

@@ -139,7 +139,7 @@
   .stubtop .t2{font-family:var(--display);font-weight:800;font-size:21px;line-height:1;margin-top:1px}
   .cd{position:relative;z-index:1;margin-top:auto}
   .cd .lead{font-size:13px;opacity:.85}
-  .cd .days{font-family:var(--display);font-weight:900;font-size:clamp(60px,12vh,116px);line-height:.82;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+  .cd .days{font-family:var(--display);font-weight:900;font-size:clamp(44px,8vh,116px);line-height:.82;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
   .cd .days small{font-family:var(--sans);font-weight:600;font-size:16px;letter-spacing:0;margin-left:8px;opacity:.9}
   .cd .hms{margin-top:4px;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.02em;font-variant-numeric:tabular-nums;opacity:.95}
   .cd .hms span{font-family:var(--sans);font-size:12px;font-weight:500;opacity:.75;margin:0 8px 0 2px}
@@ -171,6 +171,24 @@
   .pgrid li{padding-left:12px;position:relative}
   .pgrid li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
   .pnote{margin-top:16px;font-size:12px;color:var(--ink2)}
+  .home{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);min-width:0}
+  .home svg{width:36px;height:36px;flex:none}
+  .home .ht{font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:#f3f6f8}
+  .home .hn{font-size:13px;font-weight:600;color:#e8eef2}
+  .home .hd{font-size:12px;color:#8fa6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .cday{height:76px;overflow:hidden;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .cday.now{border-color:rgba(217,180,110,.6)}
+  .cday h4{margin:0 0 4px;font-size:12px;font-weight:600;color:#8fa6b8}
+  .cday.now h4{color:var(--brass2)}
+  .ev{display:flex;gap:8px;font-size:13px;line-height:1.4;white-space:nowrap}
+  .ev .et{flex:none;width:62px;color:var(--brass2);font-variant-numeric:tabular-nums}
+  .ev .es{overflow:hidden;text-overflow:ellipsis;color:#e8eef2}
+  .ev .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .cday .none,.cday .more{font-size:12px;color:#7d94a6}
+  .calmsg{grid-column:1/-1;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px;color:#c6d3dd}
+  html.tv .cday{height:80px;padding:6px 10px}
+  @media (orientation:portrait),(max-width:900px){html:not(.tv) .cal{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
   .carib{--accent:#159A92}
   .greek{--accent:#1F56B0}
 
@@ -202,8 +220,8 @@
   html.tv .port{width:80px;height:80px}
   html.tv .stubtop .t2{font-size:24px}
   html.tv .stats .sv{font-size:21px}
-  html.tv .cd .days{font-size:120px}
-  html.tv .cd .hms{font-size:28px}
+  html.tv .cd .days{font-size:92px}
+  html.tv .cd .hms{font-size:24px}
   html.tv .cd .now{font-size:64px}
   html.tv .dots{display:flex;justify-content:center;gap:10px}
   html.tv .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
@@ -215,17 +233,19 @@
 <div class="app">
   <header>
     <div><h1>Our 2027 voyages</h1><div class="sub" id="today"></div></div>
+    <div class="home" id="home" aria-live="polite"></div>
     <div class="hr"><span class="clock" id="clock"></span>
       <button class="fs" id="fs" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div>
   </header>
   <main class="passes" id="passes"></main>
+  <section class="cal" id="cal" aria-label="Calendar, next 5 days"></section>
   <div class="dots" id="dots"></div>
 </div>
 <div class="prof" id="prof" role="dialog" aria-modal="true" aria-labelledby="profName"><div class="pbox" id="pbox"></div></div>
 <script>
 /* Booked sailings. Departure times are the published sail-away times, stored in UTC. Coordinates are approximate port positions. */
 const CRUISES=[
-  { id:'indy', theme:'carib', code:'ID07E512', ship:'Independence of the Seas', voyage:'7 Night Eastern Caribbean & Perfect Day',
+  { id:'indy', theme:'carib', code:'ID07E512', ship:'Independence of the Seas', card:'Indy of the Seas', voyage:'7 Night Eastern Caribbean & Perfect Day',
     from:'Miami', sailLabel:'Sun, Feb 7 at 4:00 PM', sail:'2027-02-07T21:00:00Z', home:'2027-02-14T11:00:00Z', tz:'America/New_York',
     photo:'indy.jpg', pos:'48% 60%', credit:['kees torn','CC BY-SA 2.0','https://creativecommons.org/licenses/by-sa/2.0/'],
     stops:[ {n:'Miami',k:'miami',tz:'America/New_York',d:'2027-02-07',lat:25.77,lon:-80.17,a:'b',home:1},{n:'CocoCay',k:'cococay',tz:'America/Nassau',d:'2027-02-08',lat:25.82,lon:-77.94,a:'r'},
@@ -374,14 +394,14 @@ function render(){
     return `<article class="pass ${c.theme}" data-id="${c.id}">
       <section class="main">
         <div class="info">
-          <div class="head"><div class="line">Royal Caribbean International</div><button class="shipbtn" data-ship aria-label="Show ship details for ${esc(c.ship)}"><div class="ship">${esc(c.ship)}</div></button><div class="voyage">${esc(c.voyage)}</div></div>
+          <div class="head"><div class="line">Royal Caribbean International</div><button class="shipbtn" data-ship aria-label="Show ship details for ${esc(c.ship)}"><div class="ship">${esc(c.card||c.ship)}</div></button><div class="voyage">${esc(c.voyage)}</div></div>
           <div class="itin" role="list">${itin}</div>
         </div>
         <div class="chartwrap" style="position:relative;min-height:0"><div class="chart" data-chart style="position:absolute;inset:0"></div><div class="wx" data-wx aria-live="polite"></div></div></div>
       </section>
       <aside class="stub">
         <div class="stubtop"><button class="portbtn" data-ship aria-label="Show ship details for ${esc(c.ship)}"><div class="port"><img src="${c.photo}" alt="" style="object-position:${c.pos}"></div></button>
-          <div style="min-width:0"><div class="t1">${tag}</div><div class="t2">${esc(c.ship)}</div><div class="sfacts">${esc(c.facts.split(', ').slice(0,2).join(', '))}</div></div></div>
+          <div style="min-width:0"><div class="t1">${tag}</div><div class="t2">${esc(c.card||c.ship)}</div><div class="sfacts">${esc(c.facts.split(', ').slice(0,2).join(', '))}</div></div></div>
         <div class="stats">${c.stats.map(([k,v])=>`<div><div class="sk">${k}</div><div class="sv">${esc(v)}</div></div>`).join('')}</div>
         <div class="cd" data-cd></div>
       </aside>
@@ -510,7 +530,7 @@ document.addEventListener('click',e=>{
 });
 tvScale(); render(); setInterval(tick,1000);
 /* Weather: fetched in the browser from Open-Meteo (free, no key) every 30 minutes */
-const WX_PORTS=[['miami',25.77,-80.17],['cococay',25.82,-77.94],['sanjuan',18.47,-66.11],['stthomas',18.34,-64.93],['rome',42.09,11.79],['santorini',36.42,25.43],['ephesus',37.86,27.26],['mykonos',37.45,25.33],['naples',40.84,14.25]];
+const WX_PORTS=[['miami',25.77,-80.17],['cococay',25.82,-77.94],['sanjuan',18.47,-66.11],['stthomas',18.34,-64.93],['rome',42.09,11.79],['santorini',36.42,25.43],['ephesus',37.86,27.26],['mykonos',37.45,25.33],['naples',40.84,14.25],['brantford',43.14,-80.26]];
 function wxCode(c){const m=[[[0],'clear','Clear'],[[1],'partly_cloudy','Mostly clear'],[[2],'partly_cloudy','Partly cloudy'],[[3],'cloudy','Overcast'],[[45,48],'fog','Fog'],[[51,53,55,56,57],'drizzle','Drizzle'],[[61],'rain','Light rain'],[[63],'rain','Rain'],[[65],'rain','Heavy rain'],[[66,67],'rain','Freezing rain'],[[80],'rain','Light showers'],[[81],'rain','Showers'],[[82],'rain','Heavy showers'],[[71,73,75,77,85,86],'snow','Snow'],[[95,96,99],'thunderstorm','Thunderstorm']];
   const f=m.find(x=>x[0].includes(c)); return f?[f[1],f[2]]:['cloudy','Cloudy'];}
 async function loadWeather(){ try{
@@ -519,12 +539,45 @@ async function loadWeather(){ try{
   const ports={}; WX_PORTS.forEach(([k],i)=>{ const d=j[i]; const [cond,text]=wxCode(d.current.weather_code);
     ports[k]={t:Math.round(d.current.temperature_2m),day:!!d.current.is_day,hi:Math.round(d.daily.temperature_2m_max[0]),lo:Math.round(d.daily.temperature_2m_min[0]),rain:d.daily.precipitation_probability_max[0]??0,cond,text}; });
   WEATHER={updatedAt:new Date().toISOString(),unit:'C',ports};
-  document.querySelectorAll('.pass').forEach(el=>drawWeather(el,CRUISES.find(x=>x.id===el.dataset.id)));
+  document.querySelectorAll('.pass').forEach(el=>drawWeather(el,CRUISES.find(x=>x.id===el.dataset.id))); drawHome();
 }catch(e){} }
 loadWeather(); setInterval(loadWeather,30*60*1000);
+/* Home weather (Brantford), from the same Open-Meteo request */
+function drawHome(){
+  const box=$('home'); const w=WEATHER&&WEATHER.ports&&WEATHER.ports.brantford;
+  if(!w){ box.innerHTML=`${WX_ICON.cloud}<div><div class="hn">Brantford</div><div class="hd">Loading weather…</div></div>`; return; }
+  box.innerHTML=`${wxIcon(w)}<div class="ht">${Math.round(w.t)}°</div><div style="min-width:0"><div class="hn">Brantford</div><div class="hd">${esc(w.text)}, high ${Math.round(w.hi)}°, low ${Math.round(w.lo)}°, ${esc(w.rain)}% rain</div></div>`;
+}
+drawHome();
+/* Calendar: next 5 days from cal.json, which the scheduled weather task rewrites (titles and times only) */
+const CALC={main:'#d9b46e',soccer:'#e25d5d',hockey:'#6fb7ff',psc:'#4fd1a5'};
+let CALD=null;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const tfmt=d=>d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}).replace(/\s?([ap])\.?m\.?/i,(m,x)=>' '+x.toUpperCase()+'M');
+function drawCal(){
+  const box=$('cal');
+  if(!CALD){ box.innerHTML='<div class="calmsg">Loading the calendar…</div>'; return; }
+  const s=new Date(); s.setHours(0,0,0,0);
+  box.innerHTML=[0,1,2,3,4].map(i=>{
+    const d=new Date(s); d.setDate(d.getDate()+i); const key=ymd(d);
+    const evs=(CALD.events||[]).map(e=>{
+      if(!e||!e.start) return null;
+      if(e.allDay){ const end=e.end||e.start; return (e.start<=key&&(key<end||e.start===key))?{t:'All day',s:e.title,o:-1,c:CALC[e.cal]}:null; }
+      const st=new Date(e.start); return ymd(st)===key?{t:tfmt(st),s:e.title,o:st.getTime(),c:CALC[e.cal]}:null;
+    }).filter(Boolean).sort((a,b)=>a.o-b.o);
+    const md=d.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+    const lbl=i===0?`Today, ${md}`:i===1?`Tomorrow, ${md}`:d.toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'});
+    const shown=evs.length>3?evs.slice(0,2):evs;
+    const rows=shown.map(e=>`<div class="ev"><span class="et">${esc(e.t)}</span><span class="es"><i class="dot" style="background:${e.c||'#d9b46e'}"></i>${esc(e.s||'Busy')}</span></div>`).join('');
+    const more=evs.length>3?`<div class="more">+${evs.length-2} more</div>`:'';
+    return `<div class="cday ${i===0?'now':''}"><h4>${esc(lbl)}</h4>${rows||'<div class="none">Nothing planned</div>'}${more}</div>`;
+  }).join('');
+}
+async function loadCal(){ try{ const r=await fetch('cal.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ CALD=await r.json(); drawCal(); } }catch(e){} }
+drawCal(); loadCal(); setInterval(loadCal,15*60*1000);
 fetch('land.json').then(r=>r.ok?r.json():null).then(j=>{ if(j){ LAND=j; drawCharts(); } }).catch(()=>{});
 let rT; addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{tvScale();drawCharts();},150)});
-let lastDay=new Date().toDateString(); setInterval(()=>{const d=new Date().toDateString(); if(d!==lastDay){lastDay=d;render();}},60000);
+let lastDay=new Date().toDateString(); setInterval(()=>{const d=new Date().toDateString(); if(d!==lastDay){lastDay=d;render();drawCal();}},60000);
 $('fs').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){} try{if('wakeLock' in navigator)await navigator.wakeLock.request('screen');}catch(e){}});
 </script>
 </body>
